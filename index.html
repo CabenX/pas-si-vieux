@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pas si Vieux · Où le trouver à Bordeaux</title>
+<meta name="description" content="Tu as goûté Pas si Vieux chez un ami ? Voici où le trouver à Bordeaux et comment le boire. Prototype étudiant, produit fictif.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#22408F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2322408F'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23F2A25A'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/fraunces-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{font-family:"Fraunces";font-style:normal;font-weight:900;font-display:swap;src:url(fonts/fraunces-900.woff2) format("woff2")}
+  @font-face{font-family:"Fraunces";font-style:italic;font-weight:600;font-display:swap;src:url(fonts/fraunces-italic-600.woff2) format("woff2")}
+  @font-face{font-family:"Archivo";font-style:normal;font-weight:400 800;font-stretch:100% 125%;font-display:swap;src:url(fonts/archivo.woff2) format("woff2")}
+
+  :root{--blue:#22408F;--ink:#18234A;--cream:#F3E8D3;--apricot:#F2A25A;
+    --pad:clamp(20px,5.5vw,56px);--gap:clamp(44px,9vw,88px)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.5;
+    background:var(--blue);color:var(--cream);-webkit-font-smoothing:antialiased}
+  .serif{font-family:"Fraunces",Georgia,"Times New Roman",serif}
+  .caps{text-transform:uppercase;letter-spacing:.16em;font-stretch:115%;font-weight:600;font-size:.74rem}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 var(--pad)}
+  section{padding:var(--gap) 0}
+  h2{font-family:"Fraunces",Georgia,serif;font-weight:900;font-size:clamp(2rem,7.4vw,3.1rem);line-height:.98;letter-spacing:-.025em;margin:.35em 0 .7em}
+  h2 i,h1 i{font-weight:600;font-style:italic;letter-spacing:-.01em}
+  a{color:inherit}
+  a:focus-visible{outline:3px solid var(--apricot);outline-offset:3px;border-radius:6px}
+  .on-light a:focus-visible{outline-color:var(--blue)}
+
+  /* bandeau prototype */
+  .proto{background:var(--ink);font-size:.82rem;text-align:center;padding:9px var(--pad);line-height:1.35}
+  .proto b{color:var(--apricot);font-weight:700}
+
+  /* hero */
+  .hero{padding:clamp(26px,6vw,56px) 0 var(--gap)}
+  .hero .wrap{display:grid;gap:clamp(22px,5vw,60px);align-items:center}
+  .kicker{text-align:center}
+  .mark{position:relative;width:21em;height:19.6em;margin:0 auto;font-size:clamp(11.5px,3.7vw,17px)}
+  .mark .sun{position:absolute;left:50%;top:0;width:15em;height:15em;margin-left:-7.5em;border-radius:50%;background:var(--apricot);overflow:hidden}
+  .mark .sun::after{content:"";position:absolute;left:0;right:0;bottom:0;height:50%;
+    background:repeating-linear-gradient(180deg,var(--blue) 0 .56em,transparent .56em 1.375em)}
+  .mark .word{position:absolute;top:3em;left:0;right:0;text-align:center;line-height:.8}
+  .mark .word span{display:block;font-size:7.375em;font-weight:900;letter-spacing:-.035em}
+  .mark .word .si{font-size:5.25em;font-weight:600;font-style:italic;color:var(--ink);margin:-.02em 0 .05em}
+  h1{font-family:"Fraunces",Georgia,serif;font-weight:900;font-size:clamp(2.35rem,9.6vw,4.4rem);line-height:.96;letter-spacing:-.03em}
+  h1 i{display:block;color:var(--apricot)}
+  .lead{font-size:1.12rem;margin:1.1em 0 1.5em;max-width:30em}
+  .btn{display:inline-flex;align-items:center;gap:.55em;min-height:52px;padding:.7em 1.5em;border-radius:999px;
+    background:var(--apricot);color:var(--ink);font-weight:800;font-stretch:110%;text-decoration:none;font-size:1.02rem}
+  .btn:hover{background:var(--cream)}
+  .btn svg{flex:none}
+
+  /* où le trouver */
+  .on-light{background:var(--cream);color:var(--ink)}
+  .on-light .caps{color:var(--blue)}
+  .shops{display:grid;gap:16px}
+  .shop{border:2px solid var(--ink);border-radius:16px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:6px;background:#FBF4E6}
+  .shop h3{font-family:"Fraunces",Georgia,serif;font-weight:900;font-size:1.75rem;line-height:1;letter-spacing:-.02em}
+  .shop .what{font-weight:700;color:var(--blue)}
+  .shop address{font-style:normal}
+  .shop .go{margin-top:12px;align-self:flex-start;display:inline-flex;align-items:center;gap:.5em;min-height:48px;padding:.55em 1.25em;border-radius:999px;
+    background:var(--blue);color:var(--cream);font-weight:700;text-decoration:none}
+  .shop .go:hover{background:var(--ink)}
+  .note{margin-top:20px;font-size:.92rem;border-left:4px solid var(--apricot);padding:2px 0 2px 14px;max-width:44em}
+
+  /* ce que tu as bu */
+  .rows{border-top:2px solid var(--cream);max-width:34em}
+  .rows div{display:grid;grid-template-columns:6.2em 1fr;gap:10px;padding:13px 0;border-bottom:1px dotted rgba(243,232,211,.55)}
+  .rows b{font-weight:800;font-stretch:110%;color:var(--apricot)}
+  .scale{display:flex;align-items:center;gap:8px;margin-top:22px;font-weight:700;font-size:.92rem;max-width:34em}
+  .scale i{flex:1;height:14px;border:2px solid var(--cream);border-radius:7px}
+  .scale i.on{background:var(--apricot);border-color:var(--apricot)}
+
+  /* comment le boire */
+  .apricot{background:var(--apricot);color:var(--ink)}
+  .apricot .caps{color:var(--ink)}
+  .drink{display:grid;gap:14px}
+  .drink div{border:2px solid var(--ink);border-radius:16px;padding:20px 22px}
+  .drink b{display:block;font-family:"Fraunces",Georgia,serif;font-weight:900;font-size:1.6rem;line-height:1.05;letter-spacing:-.02em;margin-bottom:4px}
+
+  /* partage + pied */
+  .share p:not(.caps){font-size:1.12rem;max-width:32em}
+  footer{background:var(--ink);padding:34px 0 44px;font-size:.88rem;line-height:1.5}
+  footer p{max-width:46em}
+  footer p+p{margin-top:10px;opacity:.82}
+  footer .health{font-weight:700;font-size:.96rem}
+
+  @media (min-width:820px){
+    .hero .wrap{grid-template-columns:auto 1fr}
+    .kicker{grid-column:1/-1;text-align:left}
+    .mark{margin:0}
+    .shops{grid-template-columns:1fr 1fr}
+    .drink{grid-template-columns:repeat(3,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<p class="proto"><b>Prototype étudiant.</b> Pas si Vieux est un produit fictif, il n’est pas en vente.</p>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="caps kicker">Cognac VSOP &nbsp;·&nbsp; Fins Bois</p>
+    <div class="mark serif" aria-hidden="true">
+      <div class="sun"></div>
+      <div class="word"><span>Pas</span><span class="si">si</span><span>Vieux</span></div>
+    </div>
+    <div>
+      <h1>Tu l’as goûté chez un ami. <i>Va le chercher.</i></h1>
+      <p class="lead">Voici où trouver Pas si Vieux à Bordeaux, ce que tu as bu, et comment le servir chez toi.</p>
+      <a class="btn" href="#ou">Où l’acheter
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v13M3.5 9.5 9 15l5.5-5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="on-light" id="ou">
+    <div class="wrap">
+      <p class="caps">Chez un caviste, pour le conseil</p>
+      <h2>Où le trouver <i>à Bordeaux</i></h2>
+      <div class="shops">
+        <article class="shop">
+          <h3>Cognac Only</h3>
+          <p class="what">Caviste 100 % cognac</p>
+          <address>18 rue Jean-Jacques Rousseau, 33000 Bordeaux</address>
+          <a class="go" href="https://www.google.com/maps/search/?api=1&query=Cognac+Only+18+rue+Jean-Jacques+Rousseau+Bordeaux" rel="noopener">Voir l’itinéraire<span class="sr"> vers Cognac Only</span></a>
+        </article>
+        <article class="shop">
+          <h3>Max Bordeaux</h3>
+          <p class="what">Caviste et négociant, en plein centre</p>
+          <address>14 cours de l’Intendance, 33000 Bordeaux</address>
+          <a class="go" href="https://www.google.com/maps/search/?api=1&query=Max+Bordeaux+14+cours+de+l%27Intendance+Bordeaux" rel="noopener">Voir l’itinéraire<span class="sr"> vers Max Bordeaux</span></a>
+        </article>
+      </div>
+      <p class="note">Ces deux cavistes bordelais sont cités à titre d’exemple : nous les avons interrogés pour le projet. Pas si Vieux est un prototype, il n’est pas en rayon chez eux.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="caps">L’étiquette en trois lignes</p>
+      <h2>Ce que <i>tu as bu</i></h2>
+      <div class="rows">
+        <div><b>VSOP</b><span>au moins 4 ans en fût de chêne</span></div>
+        <div><b>Origine</b><span>Fins Bois, Charente</span></div>
+        <div><b>Goût</b><span>doux, fruits secs, vanille</span></div>
+      </div>
+      <p class="scale" role="img" aria-label="Intensité : 2 sur 5, plutôt doux"><span>Doux</span><i class="on"></i><i class="on"></i><i></i><i></i><i></i><span>Puissant</span></p>
+    </div>
+  </section>
+
+  <section class="apricot">
+    <div class="wrap">
+      <p class="caps">Zéro cérémonie</p>
+      <h2>Comment <i>le boire</i></h2>
+      <div class="drink">
+        <div><b>Sec</b>À température ambiante.</div>
+        <div><b>Sur glace</b>Un gros glaçon, c’est tout.</div>
+        <div><b>Long drink</b>4 cl, du tonic, un zeste d’orange.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="on-light share">
+    <div class="wrap">
+      <p class="caps">À ton tour</p>
+      <h2>Fais-le <i>goûter</i></h2>
+      <p>Dans le tube, il y a des cartes à donner. Fais goûter tes amis, laisse-leur une carte : ils scannent le code et arrivent ici.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="health">L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</p>
+    <p>Page réalisée par des étudiants du Master 1 EIVS, à Bordeaux, pour un cours d’analyse stratégique. Pas si Vieux n’existe pas : rien n’est à vendre ici.</p>
+    <p>Aucun cookie, aucune donnée collectée. Hébergement : GitHub Pages.</p>
+  </div>
+</footer>
+
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}</style>
+</body>
+</html>
