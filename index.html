@@ -8,6 +8,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#22408F">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2322408F'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23F2A25A'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="preload" href="fonts/fraunces-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -67,6 +68,29 @@
   .shop .go:hover{background:var(--ink)}
   .note{margin-top:20px;font-size:.92rem;border-left:4px solid var(--apricot);padding:2px 0 2px 14px;max-width:44em}
 
+  /* carte */
+  .intro{max-width:36em;margin:-.4em 0 1.1em;font-size:1.05rem}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;font-weight:700;font-size:.92rem;margin-bottom:14px}
+  .legend li{display:flex;align-items:center;gap:9px}
+  .legend i{flex:none;border-radius:50%}
+  .legend .here{width:22px;height:22px;background:var(--apricot);border:3px solid var(--ink)}
+  .legend .other{width:13px;height:13px;background:var(--blue);border:2px solid #FBF4E6;box-shadow:0 0 0 1px var(--blue)}
+  #map{height:clamp(340px,62vh,540px);border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:#E9E2D2;z-index:0}
+  #map .leaflet-tile{filter:grayscale(1) contrast(.92) brightness(1.06)}
+  .leaflet-container{font-family:inherit;font-size:.9rem}
+  .leaflet-popup-content-wrapper{border-radius:12px;background:#FBF4E6;color:var(--ink);box-shadow:0 3px 14px rgba(24,35,74,.35)}
+  .leaflet-popup-tip{background:#FBF4E6}
+  .leaflet-popup-content{margin:14px 16px;line-height:1.4}
+  .pop b{display:block;font-family:"Fraunces",Georgia,serif;font-weight:900;font-size:1.2rem;line-height:1.05;letter-spacing:-.01em;margin-bottom:3px}
+  .pop .tag{display:inline-block;background:var(--apricot);border-radius:999px;padding:2px 10px;font-weight:800;font-size:.8rem;margin:5px 0 2px}
+  .pop a{display:inline-block;margin-top:6px;color:var(--blue);font-weight:700}
+  .leaflet-tooltip.here-label{background:var(--ink);color:var(--cream);border:0;border-radius:999px;padding:4px 11px;font-weight:800;font-size:.82rem;box-shadow:none}
+  .leaflet-tooltip.here-label::before{display:none}
+  .hint{font-size:.84rem;margin-top:8px}
+  .hint .touch{display:none}
+  @media (hover:none) and (pointer:coarse){.hint .touch{display:inline}}
+  .shops{margin-top:22px}
+
   /* ce que tu as bu */
   .rows{border-top:2px solid var(--cream);max-width:34em}
   .rows div{display:grid;grid-template-columns:6.2em 1fr;gap:10px;padding:13px 0;border-bottom:1px dotted rgba(243,232,211,.55)}
@@ -124,6 +148,13 @@
     <div class="wrap">
       <p class="caps">Chez un caviste, pour le conseil</p>
       <h2>Où le trouver <i>à Bordeaux</i></h2>
+      <p class="intro">55 cavistes sur la carte, dont 2 où trouver Pas si Vieux. Touche un point pour voir l’adresse.</p>
+      <ul class="legend">
+        <li><i class="here"></i>Pas si Vieux en rayon</li>
+        <li><i class="other"></i>Autres cavistes de Bordeaux</li>
+      </ul>
+      <div id="map" role="application" aria-label="Carte des cavistes de Bordeaux"></div>
+      <p class="hint"><span class="touch">Deux doigts pour déplacer la carte. </span>Fond de carte et liste des cavistes : © contributeurs <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>.</p>
       <div class="shops">
         <article class="shop">
           <h3>Cognac Only</h3>
@@ -138,7 +169,7 @@
           <a class="go" href="https://www.google.com/maps/search/?api=1&query=Max+Bordeaux+14+cours+de+l%27Intendance+Bordeaux" rel="noopener">Voir l’itinéraire<span class="sr"> vers Max Bordeaux</span></a>
         </article>
       </div>
-      <p class="note">Ces deux cavistes bordelais sont cités à titre d’exemple : nous les avons interrogés pour le projet. Pas si Vieux est un prototype, il n’est pas en rayon chez eux.</p>
+      <p class="note">Carte de démonstration. Les deux points orange sont cités à titre d’exemple : nous avons interrogé ces cavistes pour le projet. Pas si Vieux est un prototype, il n’est pas en rayon chez eux.</p>
     </div>
   </section>
 
@@ -180,10 +211,13 @@
   <div class="wrap">
     <p class="health">L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</p>
     <p>Page réalisée par des étudiants du Master 1 EIVS, à Bordeaux, pour un cours d’analyse stratégique. Pas si Vieux n’existe pas : rien n’est à vendre ici.</p>
-    <p>Aucun cookie, aucune donnée collectée. Hébergement : GitHub Pages.</p>
+    <p>Aucun cookie, aucune donnée collectée. Le fond de carte est chargé depuis OpenStreetMap. Hébergement : GitHub Pages.</p>
   </div>
 </footer>
 
 <style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}</style>
+<script src="vendor/leaflet.js" defer></script>
+<script src="cavistes.js" defer></script>
+<script defer src="map.js"></script>
 </body>
 </html>
