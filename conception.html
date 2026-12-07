@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pas si Vieux · Le pack, de A à Z</title>
+<meta name="description" content="Comment le pack Pas si Vieux a été conçu : étiquettes, tube, guide et carte QR, pièce par pièce. Prototype étudiant.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#22408F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2322408F'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23F2A25A'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/fraunces-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{font-family:"Fraunces";font-style:normal;font-weight:900;font-display:swap;src:url(fonts/fraunces-900.woff2) format("woff2")}
+  @font-face{font-family:"Fraunces";font-style:italic;font-weight:600;font-display:swap;src:url(fonts/fraunces-italic-600.woff2) format("woff2")}
+  @font-face{font-family:"Archivo";font-style:normal;font-weight:400 800;font-stretch:100% 125%;font-display:swap;src:url(fonts/archivo.woff2) format("woff2")}
+  :root{--blue:#22408F;--ink:#18234A;--cream:#F3E8D3;--apricot:#F2A25A;--kraft:#B88A5A;
+    --pad:clamp(20px,5.5vw,56px);--gap:clamp(44px,8vw,84px)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.5;background:var(--blue);color:var(--cream);-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 var(--pad)}
+  .narrow{max-width:820px}
+  a{color:inherit}
+  a:focus-visible{outline:3px solid var(--apricot);outline-offset:3px;border-radius:6px}
+  q{quotes:"« " " »";font-style:italic}
+  .proto{background:var(--ink);font-size:.82rem;text-align:center;padding:9px var(--pad);line-height:1.35}
+  .proto b{color:var(--apricot);font-weight:700}
+  .kick{text-transform:uppercase;letter-spacing:.16em;font-stretch:115%;font-weight:600;font-size:.74rem}
+  h1,h2{font-family:"Fraunces",Georgia,serif;font-weight:900;letter-spacing:-.03em;line-height:.98}
+  h1{font-size:clamp(2.5rem,10vw,4.6rem);margin:.25em 0 .35em}
+  h2{font-size:clamp(1.9rem,6.6vw,2.8rem);margin:.3em 0 .4em}
+  h1 i,h2 i{font-weight:600;font-style:italic;letter-spacing:-.01em;color:var(--apricot)}
+  h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;font-weight:800;font-stretch:112%;margin:1.3em 0 .5em}
+  .lead{font-size:1.12rem;max-width:32em}
+  .back{display:inline-block;margin-top:clamp(18px,4vw,30px);font-weight:700;font-size:.95rem}
+  header .wrap{padding-bottom:var(--gap)}
+  figure{margin-top:1.6em;max-width:780px}
+  figure img{display:block;width:100%;height:auto;border-radius:16px}
+  figcaption{font-size:.84rem;margin-top:8px;opacity:.85}
+  .path{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:1.4em;font-weight:700;font-size:.9rem}
+  .path li{border:2px solid var(--cream);border-radius:999px;padding:5px 14px}
+
+  .step{padding:var(--gap) 0}
+  .step.light{background:var(--cream);color:var(--ink)}
+  .step.light h2 i{color:var(--blue)}
+  .step.band{background:var(--apricot);color:var(--ink)}
+  .step.band h2 i{color:var(--blue)}
+  .grid{display:grid;gap:clamp(26px,5vw,64px);align-items:center}
+  .vis{display:flex;justify-content:center}
+  .heard{border-left:4px solid var(--apricot);padding-left:14px;margin-top:1.2em}
+  .step.band .heard{border-color:var(--ink)}
+  .heard h3{margin-top:0}
+  .heard p+p{margin-top:.5em}
+  .points{list-style:none;display:grid;gap:10px}
+  .points li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start}
+  .num,.pin{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--ink);color:var(--cream);font-weight:800;font-family:"Archivo",sans-serif;font-style:normal;letter-spacing:0}
+  .num{width:30px;height:30px;font-size:.92rem;box-shadow:0 0 0 2px var(--cream)}
+  .step.light .num,.step.band .num{box-shadow:none}
+  .hyp{margin-top:1.3em;border:2px dashed var(--ink);border-radius:14px;padding:14px 18px;max-width:34em}
+
+  /* pièces à l'échelle */
+  .stage{--k:var(--km);width:calc(var(--w)*var(--k)*1px);height:calc(var(--h)*var(--k)*1px);flex:none;filter:drop-shadow(0 10px 22px rgba(10,16,40,.35))}
+  .fit{width:calc(var(--w)*1px);height:calc(var(--h)*1px);transform:scale(var(--k));transform-origin:0 0;position:relative;font-size:16px;line-height:normal;color:var(--cream)}
+  .pin{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;font-size:22px;box-shadow:0 0 0 3px var(--cream),0 3px 10px rgba(0,0,0,.35);z-index:3}
+
+  .todo{background:var(--ink);padding:var(--gap) 0}
+  .todo ul{margin:1em 0 0 1.1em;display:grid;gap:8px;max-width:38em}
+  footer{background:var(--ink);border-top:1px solid rgba(243,232,211,.25);padding:30px 0 44px;font-size:.88rem;line-height:1.5}
+  footer p{max-width:46em}
+  footer p+p{margin-top:10px;opacity:.82}
+  footer .health{font-weight:700;font-size:.96rem}
+
+  @media (min-width:820px){
+    .stage{--k:var(--kd)}
+    .grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+    .step:nth-of-type(even) .vis{order:2}
+  }
+
+  /* ----- pièces (reprises de la maquette du pack) ----- */
+  .serif{font-family:'Fraunces',serif;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144}
+  .caps{text-transform:uppercase;letter-spacing:.16em;font-stretch:115%;font-weight:600}
+  /* ---------- FRONT LABEL : arched die-cut, 90 x 120 mm ---------- */
+  #front{width:450px;height:600px;background:var(--blue);border-radius:225px 225px 14px 14px;position:relative;overflow:hidden}
+  #front .frame{position:absolute;inset:12px;border:2px solid var(--cream);border-radius:213px 213px 6px 6px}
+  #front .frame2{position:absolute;inset:19px;border:1px solid rgba(243,232,211,.55);border-radius:206px 206px 2px 2px}
+  #front .sun{position:absolute;left:50%;top:70px;width:240px;height:240px;margin-left:-120px;border-radius:50%;background:var(--apricot)}
+  #front .sun::after{content:"";position:absolute;left:0;right:0;bottom:0;height:50%;background:
+    repeating-linear-gradient(180deg,var(--blue) 0 9px,transparent 9px 22px)}
+  #front .top{position:absolute;top:44px;width:100%;text-align:center;font-size:12px}
+  #front .word{position:absolute;top:118px;width:100%;text-align:center;line-height:.80;color:var(--cream)}
+  #front .word .l1{font-size:118px;font-weight:900;letter-spacing:-.035em;display:block}
+  #front .word .l2{font-size:84px;font-weight:600;font-style:italic;color:var(--ink);display:block;margin:-2px 0 4px;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144}
+  #front .word .l3{font-size:118px;font-weight:900;letter-spacing:-.035em;display:block}
+  #front .grade{position:absolute;top:442px;width:100%;text-align:center}
+  #front .grade .g{font-size:40px;font-weight:800;font-stretch:125%;letter-spacing:.12em;color:var(--apricot)}
+  #front .grade .cru{font-size:13px;margin-top:6px}
+  #front .tag{position:absolute;top:516px;width:100%;text-align:center;font-size:19px;font-style:italic;font-weight:400}
+  #front .foot{position:absolute;bottom:30px;left:44px;right:44px;display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;letter-spacing:.06em}
+  /* ---------- BACK LABEL : cream, 90 x 120 mm ---------- */
+  #back{width:450px;height:600px;background:var(--cream);color:var(--ink);border-radius:14px;padding:30px 34px;position:relative}
+  #back .head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:8px}
+  #back .head .n{font-size:30px;font-weight:900;letter-spacing:-.02em}
+  #back .head .v{font-size:15px;font-weight:800;font-stretch:125%;letter-spacing:.12em;color:var(--blue)}
+  #back h4{font-size:10.5px;margin:16px 0 7px;color:var(--blue)}
+  #back .row{display:grid;grid-template-columns:78px 1fr;font-size:15px;line-height:1.3;padding:4px 0;border-bottom:1px dotted rgba(24,35,74,.35)}
+  #back .row b{font-weight:800;font-stretch:110%}
+  #back .drink{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:2px}
+  #back .drink div{border:1.5px solid var(--ink);border-radius:8px;padding:7px 6px;text-align:center;font-size:12px;line-height:1.2}
+  #back .drink b{display:block;font-size:14px;font-weight:800}
+  #back .scale{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700}
+  #back .scale i{flex:1;height:12px;border:1.5px solid var(--ink);border-radius:6px}
+  #back .scale i.on{background:var(--apricot)}
+  #back .scale span:first-child{margin-right:4px}#back .scale span:last-child{margin-left:4px}
+  #back .qrline{display:flex;gap:14px;align-items:center;margin-top:20px}
+  #back .qrline p{font-size:13.5px;line-height:1.3}
+  #back .qrline p b{font-weight:800}
+  #back .legal{position:absolute;left:34px;right:34px;bottom:26px;display:flex;align-items:flex-end;gap:12px;font-size:8.6px;line-height:1.35}
+  #back .legal .txt{flex:1}
+  #back .ean{display:flex;flex-direction:column;align-items:center;font-size:8px;letter-spacing:.08em}
+  /* ---------- QR CARD : 85 x 55 mm ---------- */
+  #card{width:425px;height:275px;background:var(--blue);border-radius:16px;position:relative;overflow:hidden;padding:24px 26px;display:flex;gap:20px}
+  #card .l{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+  #card .t{font-size:33px;font-weight:800;line-height:.98;letter-spacing:-.02em}
+  #card .t i{color:var(--apricot);font-weight:600}
+  #card .s{font-size:12.5px;line-height:1.35}
+  #card .brand{font-size:20px;font-weight:900;letter-spacing:-.02em}
+  #card .r{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+  #card .qrbox{background:var(--cream);padding:10px;border-radius:8px}
+  #card .r span{font-size:10px}
+  /* ---------- GUIDE COVER : A6 ---------- */
+  #guide{width:420px;height:592px;background:var(--apricot);color:var(--ink);border-radius:4px;padding:34px 32px;position:relative;overflow:hidden}
+  #guide .k{font-size:11px}
+  #guide .t{font-size:64px;font-weight:900;line-height:.9;letter-spacing:-.03em;margin-top:26px}
+  #guide .t i{font-weight:500;color:var(--blue)}
+  #guide .sub{font-size:16px;line-height:1.35;margin-top:22px;max-width:300px}
+  #guide ol{list-style:none;position:absolute;left:32px;right:32px;bottom:76px;border-top:2px solid var(--ink)}
+  #guide li{display:flex;justify-content:space-between;font-size:15px;font-weight:700;padding:9px 0;border-bottom:1px solid var(--ink)}
+  #guide li span{font-weight:400}
+  #guide .brand{position:absolute;left:32px;bottom:30px;font-size:20px;font-weight:900;letter-spacing:-.02em}
+  /* ---------- TUBE : kraft, front face of the cylinder ---------- */
+  #tube{width:330px;height:960px;background:var(--kraft);position:relative;overflow:hidden;color:var(--ink)}
+  #tube::before{content:"";position:absolute;inset:0;background:
+     radial-gradient(rgba(0,0,0,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+     radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.2px) 2px 3px/7px 7px}
+  #tube .cap{position:absolute;top:0;left:0;right:0;height:150px;background:var(--blue)}
+  #tube .cap::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:4px;background:var(--ink);opacity:.4}
+  #tube .word{position:absolute;top:330px;left:0;right:0;text-align:center;line-height:.82;color:var(--blue)}
+  #tube .word span{display:block;font-size:104px;font-weight:900;letter-spacing:-.035em}
+  #tube .word span.si{font-size:72px;font-weight:600;font-style:italic;color:var(--ink);margin:2px 0 6px}
+  #tube .k{position:absolute;top:180px;width:100%;text-align:center;font-size:12px}
+  #tube .b{position:absolute;bottom:56px;width:100%;text-align:center}
+  #tube .b .g{font-size:28px;font-weight:800;font-stretch:125%;letter-spacing:.12em;color:var(--blue)}
+  #tube .b .s{font-size:14px;font-style:italic;margin-top:8px}
+</style>
+</head>
+<body>
+
+<p class="proto"><b>Prototype étudiant.</b> Pas si Vieux est un produit fictif, il n’est pas en vente.</p>
+
+<header>
+  <div class="wrap">
+    <a class="back" href="./">← Où le trouver</a>
+    <p class="kick" style="margin-top:1.6em">Conception du prototype</p>
+    <h1>Le pack, <i>de A à Z</i></h1>
+    <p class="lead">Cinq pièces, un seul but : qu’un débutant ose acheter un cognac, sache le boire et ait envie de le faire goûter. Chaque choix répond à une phrase entendue en entretien.</p>
+    <ol class="path"><li>Au rayon : il choisit</li><li>À la maison : il déguste</li><li>Entre amis : il partage</li></ol>
+    <figure>
+      <img src="pack.jpg" width="1100" height="619" alt="Le pack complet : tube en carton kraft, bouteille à étiquette bleue, guide orange, verre et cartes QR posés sur une table en bois">
+      <figcaption>Le pack complet. Image générée par IA à partir de nos maquettes ; les pièces ci-dessous sont les dessins d’origine.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+  <section class="step ">
+    <div class="wrap grid">
+      <div class="vis"><div class="stage" role="img" aria-label="Étiquette avant : arche bleue, soleil abricot, nom Pas si Vieux, mention VSOP" style="--w:450;--h:600;--km:0.64;--kd:0.8"><div class="fit" aria-hidden="true"><div id="front">
+  <div class="sun"></div>
+  <div class="frame"></div><div class="frame2"></div>
+  <div class="top caps">Cognac &nbsp;·&nbsp; Fins Bois</div>
+  <div class="word serif"><span class="l1">Pas</span><span class="l2">si</span><span class="l3">Vieux</span></div>
+  <div class="grade"><div class="g">VSOP</div><div class="cru caps">Appellation Cognac contrôlée</div></div>
+  <div class="tag serif">4 ans de fût. Zéro cérémonie.</div>
+  <div class="foot"><span>40 % vol.</span><span>Charente · France</span><span>70 cl</span></div>
+</div><span class="pin" style="left:86%;top:47%">1</span><span class="pin" style="left:22%;top:20%">2</span><span class="pin" style="left:78%;top:76%">3</span></div></div></div>
+      <div class="txt">
+        <p class="kick">1 &nbsp;·&nbsp; Au rayon</p>
+        <h2>L’étiquette avant <i>donne envie</i></h2>
+        <p class="lead">Avant d’expliquer quoi que ce soit, elle doit faire tendre la main.</p>
+        <div class="heard"><h3>Ce qu’on a entendu</h3><p>Un caviste : les jeunes voient le cognac comme un <q>alcool de grand-père</q> (entretien E1).</p><p>Un étudiant y voit une boisson de personnes plus âgées, très masculine (E5).</p></div>
+        <h3>Ce qu’on a dessiné</h3>
+        <ol class="points"><li><span class="num">1</span><span>Un nom qui répond à l’image vieillotte, avec le sourire.</span></li><li><span class="num">2</span><span>Une arche bleue et un soleil rayé, façon affiche d’apéritif des années 70 : loin des étiquettes blanches à blason, sans faire bas de gamme.</span></li><li><span class="num">3</span><span><b>VSOP</b> en gros : la seule mention technique, expliquée au dos.</span></li></ol>
+      </div>
+    </div>
+  </section>
+  <section class="step light">
+    <div class="wrap grid">
+      <div class="vis"><div class="stage" role="img" aria-label="Étiquette arrière : trois lignes d’explication, trois façons de boire, échelle d’intensité, QR" style="--w:450;--h:600;--km:0.64;--kd:0.8"><div class="fit" aria-hidden="true"><div id="back">
+  <div class="head"><span class="n serif">Pas si Vieux</span><span class="v">VSOP</span></div>
+  <h4 class="caps">Ce que vous avez en main</h4>
+  <div class="row"><b>VSOP</b><span>au moins 4 ans en fût de chêne</span></div>
+  <div class="row"><b>Origine</b><span>Fins Bois, Charente</span></div>
+  <div class="row"><b>Goût</b><span>doux, fruits secs, vanille</span></div>
+  <h4 class="caps">Comment le boire</h4>
+  <div class="drink">
+    <div><b>Sec</b>à température ambiante</div>
+    <div><b>Sur glace</b>un gros glaçon, c’est tout</div>
+    <div><b>Long drink</b>4 cl + tonic + zeste d’orange</div>
+  </div>
+  <h4 class="caps">Intensité</h4>
+  <div class="scale"><span>Doux</span><i class="on"></i><i class="on"></i><i></i><i></i><i></i><span>Puissant</span></div>
+  <div class="qrline">
+    <svg width="88" height="88" viewBox="0 0 33 33" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM23 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM21 1h1v1h-1zM22 1h1v1h-1zM23 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM22 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM23 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM21 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM8 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM1 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM20 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM32 9h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM25 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM13 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM26 11h1v1h-1zM28 11h1v1h-1zM29 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM26 12h1v1h-1zM29 12h1v1h-1zM31 12h1v1h-1zM2 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM28 13h1v1h-1zM29 13h1v1h-1zM31 13h1v1h-1zM32 13h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM9 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM0 15h1v1h-1zM1 15h1v1h-1zM3 15h1v1h-1zM5 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM14 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM31 15h1v1h-1zM1 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM9 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM16 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM24 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM31 16h1v1h-1zM0 17h1v1h-1zM1 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM31 17h1v1h-1zM1 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM9 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM17 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM30 18h1v1h-1zM32 18h1v1h-1zM3 19h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM10 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM17 19h1v1h-1zM22 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM31 19h1v1h-1zM32 19h1v1h-1zM0 20h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM27 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM21 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM29 21h1v1h-1zM31 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM29 22h1v1h-1zM30 22h1v1h-1zM32 22h1v1h-1zM1 23h1v1h-1zM4 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM31 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM9 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM10 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM14 25h1v1h-1zM17 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM32 25h1v1h-1zM0 26h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM22 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM9 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM9 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM31 28h1v1h-1zM0 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM19 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM26 29h1v1h-1zM28 29h1v1h-1zM31 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM13 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM20 30h1v1h-1zM22 30h1v1h-1zM24 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM32 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM15 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM18 31h1v1h-1zM19 31h1v1h-1zM20 31h1v1h-1zM21 31h1v1h-1zM23 31h1v1h-1zM24 31h1v1h-1zM25 31h1v1h-1zM29 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM9 32h1v1h-1zM13 32h1v1h-1zM17 32h1v1h-1zM19 32h1v1h-1zM20 32h1v1h-1zM21 32h1v1h-1zM24 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM31 32h1v1h-1z" fill="#18234A"/></svg>
+    <p><b>Il vous a plu ?</b><br>Scannez : on vous dit quel caviste le vend près de chez vous.</p>
+  </div>
+  <div class="legal">
+    <svg width="38" height="38" viewBox="0 0 40 40" aria-label="femme enceinte">
+      <circle cx="20" cy="20" r="18" fill="none" stroke="#18234A" stroke-width="2.6"/>
+      <circle cx="19" cy="10" r="3.2" fill="#18234A"/>
+      <path d="M16.5 14.5 h4.5 c1.6 0 2.6 1.4 2.4 3 c2.6 .8 4 3 3.6 5.6 c-.4 2.4-2.4 3.6-4.6 3.6 l-.4 6.8 h-3.6 l-.6-7.2 c-1.2-.4-1.8-1.6-1.6-3 z" fill="#18234A"/>
+      <line x1="7" y1="33" x2="33" y2="7" stroke="#18234A" stroke-width="2.6"/>
+    </svg>
+    <div class="txt">Mis en bouteille par Pas si Vieux, Bordeaux, France. Produit de France. Lot L26-341.<br>L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</div>
+    <div class="ean"><svg width="86" height="34" aria-hidden="true"><path d="M2 0h1.8v34h-1.8zM4 0h0.9v34h-0.9zM5 0h0.9v34h-0.9zM9 0h0.9v34h-0.9zM15 0h1.8v34h-1.8zM17 0h0.9v34h-0.9zM18 0h1.8v34h-1.8zM20 0h1.8v34h-1.8zM25 0h2.7v34h-2.7zM28 0h0.9v34h-0.9zM35 0h2.7v34h-2.7zM41 0h2.7v34h-2.7zM44 0h0.9v34h-0.9zM50 0h1.8v34h-1.8zM60 0h2.7v34h-2.7zM66 0h1.8v34h-1.8zM68 0h0.9v34h-0.9zM69 0h2.7v34h-2.7zM74 0h1.8v34h-1.8zM79 0h2.7v34h-2.7z" fill="#18234A"/></svg><span>3 770 000 341 027</span></div>
+  </div>
+</div><span class="pin" style="left:99%;top:26%">1</span><span class="pin" style="left:99%;top:44%">2</span><span class="pin" style="left:99%;top:55.5%">3</span><span class="pin" style="left:4%;top:67%">4</span></div></div></div>
+      <div class="txt">
+        <p class="kick">2 &nbsp;·&nbsp; Au rayon</p>
+        <h2>L’étiquette arrière <i>aide à choisir</i></h2>
+        <p class="lead">Tout ce qu’il faut savoir tient en trois lignes.</p>
+        <div class="heard"><h3>Ce qu’on a entendu</h3><p>Une consommatrice : <q>Les étiquettes ne sont pas très parlantes pour les débutants</q> (E7). Elle voudrait des conseils simples au moment d’acheter.</p></div>
+        <h3>Ce qu’on a dessiné</h3>
+        <ol class="points"><li><span class="num">1</span><span>Trois lignes : l’âge (VSOP, au moins 4 ans de fût), l’origine, le goût.</span></li><li><span class="num">2</span><span>Trois façons de le boire, dont un long drink : le cognac n’est pas réservé au digestif.</span></li><li><span class="num">3</span><span>Une échelle de doux à puissant, lisible sans rien connaître.</span></li><li><span class="num">4</span><span>Un QR qui indique le caviste le plus proche.</span></li></ol>
+      </div>
+    </div>
+  </section>
+  <section class="step band">
+    <div class="wrap narrow">
+      <p class="kick">3 &nbsp;·&nbsp; Le prix</p>
+      <h2>La bouteille <i>reste standard</i></h2>
+      <p class="lead">Pas de carafe ni de flacon sur mesure : l’argent va dans le cognac, l’étiquette fait le reste.</p>
+      <div class="heard"><h3>Ce qu’on a entendu</h3>
+        <p>Une consommatrice a peur de mettre 50 à 60 € dans une bouteille sans savoir si elle lui plaira (E7). Un caviste rappelle qu’on trouve du cognac dès 28 € (E1).</p></div>
+      <p class="hyp"><b>Hypothèse à vérifier.</b> Un cognac de qualité vendu entre 30 et 50 € : les coûts ne sont pas encore chiffrés.</p>
+    </div>
+  </section>
+  <section class="step ">
+    <div class="wrap grid">
+      <div class="vis"><div class="stage" role="img" aria-label="Tube en carton kraft avec capuchon bleu et le nom Pas si Vieux" style="--w:330;--h:960;--km:0.42;--kd:0.5"><div class="fit" aria-hidden="true"><div id="tube">
+  <div class="cap"></div>
+  <div class="k caps">Cognac VSOP · Fins Bois</div>
+  <div class="word serif"><span>Pas</span><span class="si">si</span><span>Vieux</span></div>
+  <div class="b"><div class="g">VSOP</div><div class="s serif">Le guide est dedans.</div></div>
+</div><span class="pin" style="left:88%;top:8%">1</span><span class="pin" style="left:90%;top:42%">2</span><span class="pin" style="left:86%;top:93%">3</span></div></div></div>
+      <div class="txt">
+        <p class="kick">4 &nbsp;·&nbsp; À la maison</p>
+        <h2>Le tube <i>porte le mode d’emploi</i></h2>
+        <p class="lead">Il protège la bouteille, et il contient le guide et les cartes.</p>
+        <div class="heard"><h3>Ce qu’on a entendu</h3><p>Un caviste valide l’idée et conseille de rester assez classique (E1).</p><p>Un vendeur attend un emballage cohérent avec ce qu’il y a dedans (E4).</p></div>
+        <h3>Ce qu’on a dessiné</h3>
+        <ol class="points"><li><span class="num">1</span><span>Du carton kraft brut et un capuchon bleu : sobre, sans dorure.</span></li><li><span class="num">2</span><span>Le nom en grand, lisible de loin sur une étagère.</span></li><li><span class="num">3</span><span><q>Le guide est dedans</q> : la promesse est écrite sur le tube.</span></li></ol>
+      </div>
+    </div>
+  </section>
+  <section class="step light">
+    <div class="wrap grid">
+      <div class="vis"><div class="stage" role="img" aria-label="Couverture du guide : Le cognac, sans le discours, et son sommaire" style="--w:420;--h:592;--km:0.64;--kd:0.8"><div class="fit" aria-hidden="true"><div id="guide">
+  <div class="k caps">Le guide · glissé dans le tube</div>
+  <div class="t serif">Le cognac,<br><i>sans le</i><br><i>discours.</i></div>
+  <div class="sub">Cinq pages pour savoir ce que vous buvez, comment le servir, et quoi répondre à votre oncle.</div>
+  <ol>
+    <li>VS, VSOP, XO <span>p. 2</span></li>
+    <li>Sec, glace ou tonic <span>p. 3</span></li>
+    <li>Trois cocktails faciles <span>p. 4</span></li>
+    <li>Le faire goûter <span>p. 5</span></li>
+  </ol>
+  <div class="brand serif">Pas si Vieux</div>
+</div><span class="pin" style="left:88%;top:22%">1</span><span class="pin" style="left:99%;top:72%">2</span></div></div></div>
+      <div class="txt">
+        <p class="kick">5 &nbsp;·&nbsp; À la maison</p>
+        <h2>Le guide <i>n’est pas un cours</i></h2>
+        <p class="lead">Cinq pages pour savoir ce qu’on boit et comment le servir.</p>
+        <div class="heard"><h3>Ce qu’on a entendu</h3><p>Pour un caviste, le premier frein des jeunes est le manque de connaissances (E2).</p><p>Un consommateur dit s’en remettre au caviste ou au restaurateur, faute de s’y connaître (E3).</p></div>
+        <h3>Ce qu’on a dessiné</h3>
+        <ol class="points"><li><span class="num">1</span><span>Un titre qui donne le ton : <q>Le cognac, sans le discours</q>.</span></li><li><span class="num">2</span><span>Quatre chapitres courts : VS, VSOP, XO ; sec, glace ou tonic ; trois cocktails faciles ; le faire goûter.</span></li></ol>
+      </div>
+    </div>
+  </section>
+  <section class="step ">
+    <div class="wrap grid">
+      <div class="vis"><div class="stage" role="img" aria-label="Carte à donner : Tu l’as goûté chez moi, va le chercher, avec un QR code" style="--w:425;--h:275;--km:0.78;--kd:0.95"><div class="fit" aria-hidden="true"><div id="card">
+  <div class="l">
+    <div class="t serif">Tu l’as goûté chez moi<i>.</i><br><i>Va le chercher.</i></div>
+    <div class="s">Scanne le code : il t’indique le caviste le plus proche qui a Pas si Vieux en rayon.</div>
+    <div class="brand serif">Pas si Vieux</div>
+  </div>
+  <div class="r">
+    <div class="qrbox"><svg width="112" height="112" viewBox="0 0 33 33" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM23 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM21 1h1v1h-1zM22 1h1v1h-1zM23 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM22 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM23 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM21 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM8 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM1 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM20 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM32 9h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM25 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM13 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM26 11h1v1h-1zM28 11h1v1h-1zM29 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM26 12h1v1h-1zM29 12h1v1h-1zM31 12h1v1h-1zM2 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM28 13h1v1h-1zM29 13h1v1h-1zM31 13h1v1h-1zM32 13h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM9 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM0 15h1v1h-1zM1 15h1v1h-1zM3 15h1v1h-1zM5 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM14 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM31 15h1v1h-1zM1 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM9 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM16 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM24 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM31 16h1v1h-1zM0 17h1v1h-1zM1 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM31 17h1v1h-1zM1 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM9 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM17 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM30 18h1v1h-1zM32 18h1v1h-1zM3 19h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM10 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM17 19h1v1h-1zM22 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM31 19h1v1h-1zM32 19h1v1h-1zM0 20h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM27 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM21 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM29 21h1v1h-1zM31 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM29 22h1v1h-1zM30 22h1v1h-1zM32 22h1v1h-1zM1 23h1v1h-1zM4 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM31 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM9 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM10 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM14 25h1v1h-1zM17 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM32 25h1v1h-1zM0 26h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM22 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM9 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM9 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM31 28h1v1h-1zM0 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM19 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM26 29h1v1h-1zM28 29h1v1h-1zM31 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM13 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM20 30h1v1h-1zM22 30h1v1h-1zM24 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM32 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM15 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM18 31h1v1h-1zM19 31h1v1h-1zM20 31h1v1h-1zM21 31h1v1h-1zM23 31h1v1h-1zM24 31h1v1h-1zM25 31h1v1h-1zM29 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM9 32h1v1h-1zM13 32h1v1h-1zM17 32h1v1h-1zM19 32h1v1h-1zM20 32h1v1h-1zM21 32h1v1h-1zM24 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM31 32h1v1h-1z" fill="#18234A"/></svg></div>
+    <span class="caps">Où l’acheter</span>
+  </div>
+</div><span class="pin" style="left:63%;top:14%">1</span><span class="pin" style="left:97%;top:24%">2</span></div></div></div>
+      <div class="txt">
+        <p class="kick">6 &nbsp;·&nbsp; Entre amis</p>
+        <h2>La carte QR <i>fait le bouche-à-oreille</i></h2>
+        <p class="lead">On fait goûter, on laisse une carte.</p>
+        <div class="heard"><h3>Ce qu’on a entendu</h3><p>Pour l’étudiant interrogé, la recommandation d’un ami ou de la famille passe avant le goût et le prix (E5).</p><p>La publicité pour l’alcool est très encadrée par la loi Evin, rappelle un caviste (E1).</p></div>
+        <h3>Ce qu’on a dessiné</h3>
+        <ol class="points"><li><span class="num">1</span><span><q>Tu l’as goûté chez moi. Va le chercher.</q> La carte se donne après la dégustation.</span></li><li><span class="num">2</span><span>Le QR mène à la page <a href="./">Où le trouver</a>, avec la carte des cavistes.</span></li></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="todo">
+    <div class="wrap narrow">
+      <p class="kick">Et maintenant</p>
+      <h2>Ce qu’il reste <i>à vérifier</i></h2>
+      <ul>
+        <li>Le prix : les coûts du cognac, de la bouteille et du tube ne sont pas chiffrés.</li>
+        <li>Le guide : sera-t-il lu ? À observer pendant une dégustation.</li>
+        <li>Le lieu : les 18-34 ans iront-ils chez un caviste pour l’acheter ?</li>
+        <li>L’histoire du producteur sur le tube, conseillée par un caviste (E1), n’est pas encore écrite.</li>
+      </ul>
+      <a class="back" href="./">← Retour à la page « Où le trouver »</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="health">L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</p>
+    <p>Page réalisée par des étudiants du Master 1 EIVS, à Bordeaux, pour un cours d’analyse stratégique, à partir de sept entretiens (deux cavistes, un vendeur, quatre consommateurs). Pas si Vieux n’existe pas : rien n’est à vendre ici.</p>
+    <p>Aucun cookie, aucune donnée collectée. Hébergement : GitHub Pages.</p>
+  </div>
+</footer>
+</body>
+</html>
