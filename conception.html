@@ -57,6 +57,14 @@
   .num,.pin{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--ink);color:var(--cream);font-weight:800;font-family:"Archivo",sans-serif;font-style:normal;letter-spacing:0}
   .num{width:30px;height:30px;font-size:.92rem;box-shadow:0 0 0 2px var(--cream)}
   .step.light .num,.step.band .num{box-shadow:none}
+  .costs{width:100%;max-width:34em;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  .costs caption{text-align:left;font-size:.88rem;padding-bottom:6px}
+  .costs tr{border-bottom:1px dotted rgba(24,35,74,.5)}
+  .costs th{text-align:left;font-weight:400;padding:7px 14px 7px 0}
+  .costs td{text-align:right;white-space:nowrap;font-weight:700;padding:7px 0}
+  .costs .sum{border-top:2px solid var(--ink)}
+  .costs .sum th{font-weight:800}
+  .costs .total{border-bottom:0;font-size:1.15rem}
   .hyp{margin-top:1.3em;border:2px dashed var(--ink);border-radius:14px;padding:14px 18px;max-width:34em}
 
   /* pièces à l'échelle */
@@ -242,7 +250,26 @@
       <p class="lead">Pas de carafe ni de flacon sur mesure : l’argent va dans le cognac, l’étiquette fait le reste.</p>
       <div class="heard"><h3>Ce qu’on a entendu</h3>
         <p>Une consommatrice a peur de mettre 50 à 60 € dans une bouteille sans savoir si elle lui plaira (E7). Un caviste rappelle qu’on trouve du cognac dès 28 € (E1).</p></div>
-      <p class="hyp"><b>Hypothèse à vérifier.</b> Un cognac de qualité vendu entre 26 et 30 € hors taxes : les coûts ne sont pas encore chiffrés.</p>
+      <h3>Ce que coûte une bouteille</h3>
+      <table class="costs">
+        <caption>Estimation du groupe, par bouteille, hors taxes.</caption>
+        <tbody>
+          <tr><th scope="row">Cognac</th><td>8 à 10 €</td></tr>
+          <tr><th scope="row">Tube en carton</th><td>3,50 €</td></tr>
+          <tr><th scope="row">Étiquettes avant et arrière</th><td>1,00 €</td></tr>
+          <tr><th scope="row">Bouteille de 70 cl</th><td>0,50 €</td></tr>
+          <tr><th scope="row">Mise en bouteille</th><td>0,12 €</td></tr>
+          <tr><th scope="row">Guide</th><td>0,12 €</td></tr>
+          <tr><th scope="row">Bouchon</th><td>0,08 €</td></tr>
+          <tr class="sum"><th scope="row">Production</th><td>13 à 15 €</td></tr>
+          <tr><th scope="row">Commission du caviste, environ 20 % du prix</th><td>5 à 6 €</td></tr>
+          <tr><th scope="row">Livraison au caviste</th><td>0,02 €</td></tr>
+          <tr class="sum"><th scope="row">Coût total</th><td>18 à 21 €</td></tr>
+          <tr><th scope="row">Prix de vente</th><td>26 à 30 €</td></tr>
+          <tr class="sum total"><th scope="row">Ce qu’il nous reste</th><td>5 à 12 €</td></tr>
+        </tbody>
+      </table>
+      <p class="hyp"><b>Hypothèse à vérifier.</b> Ce sont des prix relevés chez des fournisseurs en ligne et une estimation pour le cognac, pas des devis. Prix et marge sont hors TVA et hors droits sur les alcools, qui restent à intégrer.</p>
     </div>
   </section>
   <section class="step ">
@@ -316,9 +343,9 @@
       <p class="kick">Et maintenant</p>
       <h2>Ce qu’il reste <i>à vérifier</i></h2>
       <ul>
-        <li>Le prix : les coûts du cognac, de la bouteille et du tube ne sont pas chiffrés.</li>
+        <li>Le prix : les coûts sont estimés (18 à 21 € par bouteille), pas encore confirmés par des devis. La TVA et les droits sur les alcools restent à ajouter.</li>
         <li>Le guide : sera-t-il lu ? À observer pendant une dégustation.</li>
-        <li>Le lieu : les 18-34 ans iront-ils chez un caviste pour l’acheter ?</li>
+        <li>Le lieu : les 18-34 ans iront-ils chez un caviste pour l’acheter ? Le test prévu : placer des bouteilles chez des cavistes de Bordeaux et compter les acheteurs de 18-34 ans.</li>
         <li>L’histoire du producteur sur le tube, conseillée par un caviste (E1), n’est pas encore écrite.</li>
       </ul>
       <a class="back" href="./">← Retour à la page « Où le trouver »</a>
